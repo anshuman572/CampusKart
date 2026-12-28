@@ -1195,16 +1195,18 @@ def product_details(product_id):
     if not product:
         return "Product not found", 404
 
-    # College Security
-    if product.seller.college_name != current_user.college_name:
-      return "Access denied! This product belongs to another college.", 403
+    # College Security (Case-insensitive)
+    seller_college = (product.seller.college_name or '').strip().lower()
+    current_college = (current_user.college_name or '').strip().lower()
+
+    if seller_college != current_college:
+        return "Access denied! This product belongs to another college.", 403
 
     if product.is_deleted:
-      return "This product is no longer available.", 404
+        return "This product is no longer available.", 404
 
     if product.is_sold and product.seller_id != current_user.id:
-      return "This product has already been sold.", 404
-    is_favourite = False
+        return "This product has already been sold.", 404
 
     # Check Favourite
     is_favourite = Favourite.query.filter_by(
