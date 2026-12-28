@@ -31,11 +31,14 @@ load_dotenv()
 # =====================================
 # FLASK CONFIGURATION
 # =====================================
-if os.environ.get("VERCEL"):
-    app = Flask(__name__, instance_path="/tmp/instance")
-else:
-    app = Flask(__name__)
-
+app = Flask(
+    __name__,
+    instance_path=(
+        "/tmp/instance"
+        if os.environ.get("VERCEL")
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)), "instance")
+    )
+)
 csrf = CSRFProtect()
 
 socketio = SocketIO(
