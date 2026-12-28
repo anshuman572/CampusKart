@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recently Viewed - CampusKart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="recently-viewed-container">
+
+    <div class="recently-viewed-header">
+        <h1>Recently Viewed Products</h1>
+        <p class="page-subtitle">
+            Products you have viewed recently.
+        </p>
+    </div>
+
+    {% if recent_products %}
+
+    <div class="recently-viewed-grid">
+
+        {% for item in recent_products %}
+
+        <div class="recently-viewed-card">
+
+            <a href="{{ url_for('product_details', product_id=item.product.id) }}"
+               class="recent-product-image">
+
+                {% if item.product.image %}
+
+                <img src="{{ url_for('static', filename='uploads/' + item.product.image) }}"
+                     alt="{{ item.product.title }}">
+
+                {% else %}
+
+                <div class="no-product-image">
+                    No Image Available
+                </div>
+
+                {% endif %}
+
+            </a>
+
+            <div class="recently-viewed-info">
+
+                <h3>
+                    {{ item.product.title }}
+                </h3>
+
+                <p class="product-price">
+                    ₹{{ item.product.price }}
+                </p>
+
+                <p class="product-category">
+                    {{ item.product.category }}
+                </p>
+
+                <p class="viewed-date">
+                    Viewed: {{ item.viewed_at.strftime('%d %b %Y, %I:%M %p') }}
+                </p>
+
+                <a href="{{ url_for('product_details', product_id=item.product.id) }}"
+                   class="recently-viewed-btn">
+                    View Product
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="recently-viewed-empty">
+
+        <h2>No Recently Viewed Products</h2>
+
+        <p>
+            Products you view will appear here.
+        </p>
+
+        <a href="{{ url_for('home') }}">
+            Explore Products
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

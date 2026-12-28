@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CampusKart</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .admin-container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 25px;
+        }
+
+        .admin-header {
+            background: #6c3ce9;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            margin: 0 0 10px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            border: 1px solid #eee;
+        }
+
+        .admin-card h3 {
+            color: #666;
+            margin-top: 0;
+        }
+
+        .admin-card h2 {
+            font-size: 35px;
+            color: #6c3ce9;
+            margin-bottom: 0;
+        }
+
+        .admin-actions {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-btn {
+            display: inline-block;
+            background: #6c3ce9;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .admin-btn:hover {
+            background: #5528c7;
+        }
+
+        @media(max-width: 600px) {
+            .admin-container {
+                padding: 15px;
+            }
+
+            .admin-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <div class="admin-header">
+        <h1>CampusKart Admin Panel</h1>
+        <p>Welcome, {{ current_user.name }}!</p>
+        <p>Manage your CampusKart marketplace from here.</p>
+    </div>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <h2>👥 User Statistics</h2>
+
+    <div class="admin-grid">
+
+        <div class="admin-card">
+            <h3>Total Users</h3>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Admins</h3>
+            <h2>{{ total_admins }}</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Blocked Users</h3>
+            <h2>{{ blocked_users }}</h2>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:30px;">📦 Product Statistics</h2>
+
+    <div class="admin-grid">
+
+        <div class="admin-card">
+            <h3>Total Products</h3>
+            <h2>{{ total_products }}</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Available Products</h3>
+            <h2>{{ available_products }}</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Sold Products</h3>
+            <h2>{{ sold_products }}</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Deleted Products</h3>
+            <h2>{{ deleted_products }}</h2>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:30px;">🚩 Report Statistics</h2>
+
+    <div class="admin-grid">
+
+        <div class="admin-card">
+            <h3>Total Reports</h3>
+            <h2>{{ total_reports }}</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Pending Reports</h3>
+            <h2>{{ pending_reports }}</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Resolved Reports</h3>
+            <h2>{{ resolved_reports }}</h2>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:30px;">📩 Contact Statistics</h2>
+
+    <div class="admin-grid">
+
+        <div class="admin-card">
+            <h3>Total Contact Messages</h3>
+            <h2>{{ total_messages }}</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Unread Messages</h3>
+            <h2>{{ unread_messages }}</h2>
+        </div>
+
+    </div>
+
+    <!-- ADMIN ACTIONS -->
+
+    <h2 style="margin-top:35px;">⚙️ Admin Management</h2>
+
+    <div class="admin-actions">
+
+        <a href="{{ url_for('admin_messages') }}" class="admin-btn">
+            📩 Contact Messages
+        </a>
+
+        <a href="{{ url_for('admin_users') }}" class="admin-btn">
+            👥 Manage Users
+        </a>
+
+        <a href="{{ url_for('admin_products') }}" class="admin-btn">
+            📦 Manage Products
+        </a>
+
+        <a href="{{ url_for('admin_reports') }}" class="admin-btn">
+            🚩 Manage Reports
+        </a>
+
+        {% if current_user.is_super_admin %}
+        <a href="{{ url_for('manage_admins') }}" class="admin-btn">
+            🛡️ Manage Admins
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('home') }}" class="admin-btn">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

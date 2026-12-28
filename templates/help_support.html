@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Help & Support - CampusKart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .help-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .help-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .help-header h1 {
+            color: #6c3ce9;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .help-header p {
+            color: #777;
+        }
+
+        .help-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(108,60,233,0.07);
+        }
+
+        .help-section h2 {
+            color: #6c3ce9;
+            margin-bottom: 18px;
+        }
+
+        .help-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .help-item:last-child {
+            border-bottom: none;
+        }
+
+        .help-item h3 {
+            color: #29243b;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .help-item p {
+            color: #777;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .help-contact {
+            background: #f5f0ff;
+            padding: 25px;
+            border-radius: 14px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .help-contact h2 {
+            color: #6c3ce9;
+            margin-bottom: 10px;
+        }
+
+        .help-contact p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .help-contact a {
+            display: inline-block;
+            background: #6c3ce9;
+            color: white;
+            padding: 11px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .help-contact a:hover {
+            background: #5427c7;
+        }
+
+        @media(max-width: 600px) {
+            .help-container {
+                padding: 15px;
+            }
+
+            .help-header h1 {
+                font-size: 25px;
+            }
+
+            .help-section {
+                padding: 18px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="help-container">
+
+    <div class="help-header">
+
+        <h1>Help & Support</h1>
+
+        <p>
+            Welcome to CampusKart Help Center.
+            Find answers to your questions below.
+        </p>
+
+    </div>
+
+
+    <div class="help-section">
+
+        <h2>👤 Account & Login</h2>
+
+        <div class="help-item">
+            <h3>How do I create an account?</h3>
+            <p>
+                Click on Register, enter your details and verify
+                your email address using the OTP.
+            </p>
+        </div>
+
+        <div class="help-item">
+            <h3>What if I forget my password?</h3>
+            <p>
+                Use the Forgot Password option on the login page
+                to reset your password.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="help-section">
+
+        <h2>🛍️ Buying Products</h2>
+
+        <div class="help-item">
+            <h3>How can I buy a product?</h3>
+            <p>
+                Explore available products, open a product
+                and use Chat with Seller to contact the seller.
+            </p>
+        </div>
+
+        <div class="help-item">
+            <h3>Can I buy products from another college?</h3>
+            <p>
+                Currently, CampusKart supports buying and selling
+                within your own college.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="help-section">
+
+        <h2>📦 Selling Products</h2>
+
+        <div class="help-item">
+            <h3>How can I sell a product?</h3>
+            <p>
+                Click on Sell Product, add product details,
+                upload images and submit your listing.
+            </p>
+        </div>
+
+        <div class="help-item">
+            <h3>Can I edit my product listing?</h3>
+            <p>
+                Yes. Visit My Listings to manage your products.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="help-section">
+
+        <h2>💬 Chat & Communication</h2>
+
+        <div class="help-item">
+            <h3>How can I contact a seller?</h3>
+            <p>
+                Open the product details page and click
+                Chat with Seller.
+            </p>
+        </div>
+
+        <div class="help-item">
+            <h3>Where can I see my conversations?</h3>
+            <p>
+                Open My Inbox from the navigation menu.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="help-section">
+
+        <h2>❤️ Favourites & Recently Viewed</h2>
+
+        <div class="help-item">
+            <h3>Where can I find saved products?</h3>
+            <p>
+                Visit My Favourites from the menu.
+            </p>
+        </div>
+
+        <div class="help-item">
+            <h3>Where can I see previously viewed products?</h3>
+            <p>
+                Visit Recently Viewed from the menu.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="help-contact">
+
+        <h2>Still Need Help?</h2>
+
+        <p>
+            If you have any other questions,
+            contact the CampusKart support team.
+        </p>
+
+        <a href="{{ url_for('contact_us') }}">
+            Contact Us
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

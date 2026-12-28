@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | CampusKart Admin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f7f5fc;
+            color: #29233b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #6c3ce9;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #6c3ce9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .user-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-left: 5px solid #6c3ce9;
+        }
+
+        .user-card h3 {
+            margin-top: 0;
+            color: #6c3ce9;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #dcfce7;
+            color: #15803d;
+            margin-right: 5px;
+        }
+
+        .admin-badge {
+            background: #ede9fe;
+            color: #6c3ce9;
+        }
+
+        .blocked-badge {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .active-badge {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 14px;
+        }
+
+        .block-btn {
+            background: #dc2626;
+        }
+
+        .unblock-btn {
+            background: #16a34a;
+        }
+
+        .action-btn:hover {
+            opacity: 0.85;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #ede9fe;
+            color: #6c3ce9;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .user-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('admin_dashboard') }}" class="back">
+        ← Back to Admin Dashboard
+    </a>
+
+    <h1>👥 Manage Users</h1>
+
+    <p>View and manage registered CampusKart users.</p>
+
+    <h3>Total Users: {{ users|length }}</h3>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if users %}
+
+        {% for user in users %}
+
+            <div class="user-card">
+
+                <h3>{{ user.name }}</h3>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ user.email }}
+                </p>
+
+                <p>
+                    <strong>College:</strong>
+                    {{ user.college_name or 'Not specified' }}
+                </p>
+
+                <p>
+                    <strong>Semester:</strong>
+                    {{ user.semester or 'Not specified' }}
+                </p>
+
+                {% if user.is_admin %}
+
+                    <span class="badge admin-badge">
+                        Admin
+                    </span>
+
+                {% else %}
+
+                    <span class="badge">
+                        Registered User
+                    </span>
+
+                    {% if user.is_blocked %}
+
+                        <span class="badge blocked-badge">
+                            Blocked
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge active-badge">
+                            Active
+                        </span>
+
+                    {% endif %}
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('admin_toggle_user_block', user_id=user.id) }}"
+                        onsubmit="return confirm('Are you sure you want to change this user status?');"
+                    >
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        {% if user.is_blocked %}
+
+                            <button
+                                type="submit"
+                                class="action-btn unblock-btn"
+                            >
+                                🔓 Unblock User
+                            </button>
+
+                        {% else %}
+
+                            <button
+                                type="submit"
+                                class="action-btn block-btn"
+                            >
+                                🚫 Block User
+                            </button>
+
+                        {% endif %}
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No users found!</h3>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

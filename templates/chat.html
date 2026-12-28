@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - CampusKart</title>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f2ff;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #5b35b5;
+        }
+
+        a {
+            text-decoration: none;
+            color: #5b35b5;
+        }
+
+        .chat-container {
+            max-width: 800px;
+            height: 75vh;
+            margin: 30px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ddd;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            color: #5b35b5;
+        }
+
+        .chat-header p {
+            margin: 6px 0 0;
+            color: #777;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+.message {
+    margin-bottom: 12px;
+    max-width: 75%;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: #eee9ff;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+        .sent {
+            margin-left: auto;
+            background: #6842c2;
+            color: white;
+        }
+
+        .message small {
+            display: block;
+            margin-top: 6px;
+            font-size: 8px;
+            opacity: 0.7;
+        }
+
+        .chat-form {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            gap: 10px;
+        }
+
+        .chat-form input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .chat-form button {
+            background: #6842c2;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 600px) {
+            .chat-container {
+                margin: 15px;
+                height: 80vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CampusKart</div>
+    <a href="{{ url_for('inbox') }}">Inbox</a>
+</header>
+
+<div class="chat-container"
+     id="chat-container"
+     data-conversation-id="{{ conversation.id }}"
+     data-current-user-id="{{ current_user.id }}">
+
+    <div class="chat-header">
+
+    <a href="{{ url_for('public_profile', user_id=other_user.id) }}"
+       class="chat-profile">
+
+        {% if other_user.profile_image %}
+            <img
+                src="{{ url_for('static', filename='uploads/' + other_user.profile_image) }}"
+                alt="Profile"
+            >
+        {% else %}
+            <div class="chat-avatar">
+                {{ other_user.name[0]|upper }}
+            </div>
+        {% endif %}
+
+        <h3>{{ other_user.name }}</h3>
+
+    </a>
+
+    <p>Product: {{ product.title }}</p>
+    <small id="connection-status">Connecting...</small>
+
+</div>
+
+    <div class="messages" id="messages">
+
+        {% for message in messages %}
+        <div class="message {% if message.sender_id == current_user.id %}sent{% endif %}">
+            {{ message.content }}
+
+            <small>
+                {{ message.created_at.strftime('%d %b %I:%M %p') if message.created_at else '' }}
+            </small>
+        </div>
+        {% else %}
+        <p id="empty-message" style="text-align:center;color:#999;">
+            No messages yet. Start the conversation!
+        </p>
+        {% endfor %}
+
+    </div>
+
+    <form id="chat-form" class="chat-form">
+        <input
+            type="text"
+            id="message-input"
+            placeholder="Type your message..."
+            maxlength="2000"
+            autocomplete="off"
+            required
+        >
+        <button type="submit" id="send-button">Send</button>
+    </form>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const container = document.getElementById("chat-container");
+
+    const conversationId = Number(container.dataset.conversationId);
+    const currentUserId = Number(container.dataset.currentUserId);
+
+    const messages = document.getElementById("messages");
+    const chatForm = document.getElementById("chat-form");
+    const messageInput = document.getElementById("message-input");
+    const sendButton = document.getElementById("send-button");
+    const statusText = document.getElementById("connection-status");
+
+    if (typeof io === "undefined") {
+        statusText.textContent = "Socket.IO failed to load";
+        return;
+    }
+
+    const socket = io();
+
+    function scrollToBottom() {
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addMessage(content, senderId, time) {
+
+        const emptyMessage = document.getElementById("empty-message");
+
+        if (emptyMessage) {
+            emptyMessage.remove();
+        }
+
+        const messageDiv = document.createElement("div");
+        messageDiv.className = "message";
+
+        if (Number(senderId) === currentUserId) {
+            messageDiv.classList.add("sent");
+        }
+
+        const messageText = document.createElement("span");
+        messageText.textContent = content;
+
+        const timeElement = document.createElement("small");
+        timeElement.textContent = time;
+
+        messageDiv.appendChild(messageText);
+        messageDiv.appendChild(timeElement);
+
+        messages.appendChild(messageDiv);
+
+        scrollToBottom();
+    }
+
+    socket.on("connect", function () {
+
+        statusText.textContent = "Connected";
+
+        socket.emit("join_chat", {
+            conversation_id: conversationId
+        });
+
+    });
+
+    socket.on("disconnect", function () {
+        statusText.textContent = "Disconnected";
+    });
+
+    socket.on("receive_message", function (data) {
+
+        addMessage(
+            data.content,
+            data.sender_id,
+            data.created_at
+        );
+
+    });
+
+    chatForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const content = messageInput.value.trim();
+
+        if (!content || !socket.connected) {
+            return;
+        }
+
+        sendButton.disabled = true;
+
+        socket.emit("send_message", {
+            conversation_id: conversationId,
+            content: content
+        });
+
+        messageInput.value = "";
+        sendButton.disabled = false;
+        messageInput.focus();
+
+    });
+
+    scrollToBottom();
+
+});
+</script>
+
+</body>
+</html>

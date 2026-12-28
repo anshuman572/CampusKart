@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sell Product - CampusKart</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Campus<span>Kart</span>
+    </div>
+
+    <a href="/" class="back-home">Home</a>
+
+</header>
+
+
+<section class="sell-section">
+
+    <div class="sell-container">
+
+        <h1>Post Your Ad</h1>
+
+        <p>Sell your products to fellow college students.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Product Title</label>
+            <input type="text" name="title"
+            placeholder="Enter product name" required>
+
+            <label>Price (₹)</label>
+            <input type="number" name="price"
+            placeholder="Enter price" min="1" required>
+
+            <label>Category</label>
+
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Books</option>
+                <option>Electronics</option>
+                <option>Notes</option>
+                <option>Accessories</option>
+                <option>Cycles</option>
+                <option>Sports</option>
+                <option>Others</option>
+            </select>
+
+            <label>Product Description</label>
+
+            <textarea name="description"
+            placeholder="Describe your product..."
+            required></textarea>
+
+<label>Upload Product Images (Maximum 5)</label>
+
+<input type="file"
+       name="images"
+       accept="image/*"
+       multiple
+       required>
+<div id="imagePreview"
+     style="display:flex; gap:12px; flex-wrap:wrap; margin-top:15px;">
+</div>
+            <button type="submit" class="publish-btn">
+                Publish Ad
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script>
+const input = document.querySelector('input[name="images"]');
+const preview = document.getElementById('imagePreview');
+
+input.addEventListener('change', function () {
+
+    alert("Total selected files: " + this.files.length);
+
+    preview.innerHTML = "";
+
+    for (let i = 0; i < this.files.length; i++) {
+
+        const img = document.createElement("img");
+
+        img.src = URL.createObjectURL(this.files[i]);
+        img.style.width = "100px";
+        img.style.height = "100px";
+        img.style.objectFit = "cover";
+
+        preview.appendChild(img);
+    }
+
+});
+</script>
+
+</html>

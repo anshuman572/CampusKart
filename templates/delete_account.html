@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - CampusKart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .delete-card {
+            max-width: 550px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+
+        .warning-box {
+            background: #fff0f0;
+            border: 1px solid #ffcaca;
+            color: #a32121;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .delete-card input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 10px 0 20px;
+            box-sizing: border-box;
+        }
+
+        .delete-btn {
+            width: 100%;
+            padding: 13px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #b52a37;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Campus<span>Kart</span></div>
+        <a href="{{ url_for('account_settings') }}" class="back-btn">
+            ← Back to Settings
+        </a>
+    </header>
+
+    <main class="container">
+
+        <div class="card delete-card">
+
+            <h1>⚠️ Delete Account</h1>
+
+            <p class="subtitle">
+                Permanently delete your CampusKart account.
+            </p>
+
+            <div class="warning-box">
+                <strong>Warning!</strong>
+                <p>
+                    This action cannot be undone. Your account, listings,
+                    messages and associated personal data will be deleted.
+                </p>
+            </div>
+
+            <form method="POST"
+                  onsubmit="return confirm('Are you absolutely sure you want to permanently delete your account?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label><strong>Enter your current password</strong></label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="delete-btn">
+                    Permanently Delete My Account
+                </button>
+
+            </form>
+
+            <p style="text-align:center; margin-top:20px;">
+                <a href="{{ url_for('account_settings') }}">
+                    Cancel and go back
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

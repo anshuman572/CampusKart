@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Listing - CampusKart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f5f2ff;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #6c3ce8;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #6c3ce8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5428c7;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #6c3ce8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Your Listing</h2>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Product Name</label>
+        <input
+            type="text"
+            name="title"
+            value="{{ product.title }}"
+            required
+        >
+
+        <label>Price (₹)</label>
+        <input
+            type="number"
+            name="price"
+            value="{{ product.price }}"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <label>Category</label>
+        <input
+            type="text"
+            name="category"
+            value="{{ product.category }}"
+            required
+        >
+
+        <label>Description</label>
+        <textarea
+            name="description"
+            required
+        >{{ product.description }}</textarea>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="{{ url_for('my_listings') }}" class="back">
+        ← Back to My Listings
+    </a>
+
+</div>
+
+</body>
+</html>

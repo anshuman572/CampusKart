@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Admins - CampusKart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5ff;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #6c3ce9;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #eee5ff;
+            color: #6c3ce9;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .super {
+            background: #fff0c2;
+            color: #805b00;
+        }
+
+        button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .promote {
+            background: #198754;
+        }
+
+        .demote {
+            background: #dc3545;
+        }
+
+        .back {
+            display: inline-block;
+            background: #6c3ce9;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .flash {
+            padding: 12px;
+            background: #eee5ff;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        hr {
+            margin: 35px 0;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('admin_dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <h1>🛡️ Manage Admins</h1>
+
+    <p>Total Admins: {{ admins|length }}</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+
+    <!-- EXISTING ADMINS -->
+
+    <h2>👑 Existing Admins</h2>
+
+    {% if admins %}
+
+        {% for admin in admins %}
+
+            <div class="admin-card">
+
+                <h3>{{ admin.name }}</h3>
+
+                <p>Email: {{ admin.email }}</p>
+
+                <p>College: {{ admin.college_name }}</p>
+
+                {% if admin.is_super_admin %}
+
+                    <span class="badge super">
+                        👑 Main Super Admin
+                    </span>
+
+                    <p>This account is protected.</p>
+
+                {% else %}
+
+                    <span class="badge">
+                        🛡️ Admin
+                    </span>
+
+                    <form method="POST"
+      action="{{ url_for('manage_admin_role', user_id=admin.id, action='demote') }}"
+      onsubmit="return confirm('Demote this admin to normal user?');">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="demote">
+        Demote to User
+    </button>
+
+</form>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            No admins found.
+        </div>
+
+    {% endif %}
+
+
+    <hr>
+
+
+    <!-- NORMAL USERS -->
+
+    <h2>👥 Registered Users</h2>
+
+    <p>Promote a registered user to Admin.</p>
+
+    {% if users %}
+
+        {% for user in users %}
+
+            <div class="admin-card">
+
+                <h3>{{ user.name }}</h3>
+
+                <p>Email: {{ user.email }}</p>
+
+                <p>College: {{ user.college_name }}</p>
+
+                <span class="badge">
+                    Normal User
+                </span>
+
+                <form method="POST"
+      action="{{ url_for('manage_admin_role', user_id=user.id, action='promote') }}"
+      onsubmit="return confirm('Promote this user to Admin?');">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="promote">
+        Promote to Admin
+    </button>
+
+</form>
+                </form>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            No normal users found.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

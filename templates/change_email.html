@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Change Email - CampusKart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Campus<span>Kart</span></div>
+
+        <a href="{{ url_for('account_settings') }}" class="back-btn">
+            ← Back to Settings
+        </a>
+    </header>
+
+    <main class="password-container">
+
+        <div class="password-card">
+
+            <h1>Change Email</h1>
+
+            <p class="subtitle">
+                Update your email address securely.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Current Email</label>
+
+                <input type="email"
+                       value="{{ current_user.email }}"
+                       disabled>
+
+                <label>New Email Address</label>
+
+                <input type="email"
+                       name="new_email"
+                       placeholder="Enter your new email address"
+                       required>
+
+                <button type="submit">
+                    Send Verification OTP
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

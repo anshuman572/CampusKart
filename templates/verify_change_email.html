@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify New Email - CampusKart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Campus<span>Kart</span></div>
+
+        <a href="{{ url_for('account_settings') }}" class="back-btn">
+            ← Back to Settings
+        </a>
+    </header>
+
+    <main class="password-container">
+
+        <div class="password-card">
+
+            <h1>Verify New Email</h1>
+
+            <p class="subtitle">
+                Enter the 6-digit OTP sent to your new email address.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Verification OTP</label>
+
+                <input
+                    type="text"
+                    name="otp"
+                    placeholder="Enter 6-digit OTP"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    required
+                >
+
+                <button type="submit">
+                    Verify Email
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

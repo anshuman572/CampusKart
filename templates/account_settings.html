@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account Settings - CampusKart</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Campus<span>Kart</span></div>
+        <a href="{{ url_for('profile') }}" class="back-btn">← Back to Profile</a>
+    </header>
+
+    <main class="container">
+
+        <div class="card">
+
+            <h1>Account Settings</h1>
+            <p class="subtitle">Manage your account and privacy preferences.</p>
+
+            <div class="settings-list">
+
+                <div class="settings-item">
+                    <div>
+                        <h3>🔒 Change Password</h3>
+                        <p>Update your account password.</p>
+                    </div>
+                    <a href="{{ url_for('change_password') }}" class="contact-btn">Manage</a>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <h3>📧 Change Email</h3>
+                        <p>Update your registered email address.</p>
+                    </div>
+                    <a href="{{ url_for('change_email') }}" class="contact-btn">Manage</a>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <h3>📱 Change Phone Number</h3>
+                        <p>Update your contact number.</p>
+                    </div>
+                    <a href="{{ url_for('change_phone') }}" class="contact-btn">Manage</a>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <h3>🔔 Notification Preferences</h3>
+                        <p>Manage your notification preferences.</p>
+                    </div>
+                    <a href="{{ url_for('notification_preferences') }}" class="contact-btn">Manage</a>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <h3>🛡️ Privacy Settings</h3>
+                        <p>Manage your profile visibility and privacy.</p>
+                    </div>
+                    <a href="{{ url_for('privacy_settings') }}" class="contact-btn">Manage</a>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <h3>🚫 Blocked Users</h3>
+                        <p>View and manage blocked users.</p>
+                    </div>
+                    <a href="{{ url_for('blocked_users') }}" class="contact-btn">Manage</a>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <h3>⚠️ Delete Account</h3>
+                        <p>Permanently delete your CampusKart account.</p>
+                    </div>
+                    <a href="{{ url_for('delete_account') }}" class="contact-btn">Manage</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

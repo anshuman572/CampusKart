@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blocked Users - CampusKart</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .blocked-container {
+            max-width: 800px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .blocked-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .blocked-user {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee8ff;
+        }
+
+        .blocked-user h3 {
+            color: #29213d;
+            margin-bottom: 6px;
+        }
+
+        .blocked-user p {
+            color: #777;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .unblock-btn {
+            background: #6c3ce9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .unblock-btn:hover {
+            background: #5428c5;
+        }
+
+        .empty-blocked {
+            text-align: center;
+            padding: 35px 10px;
+            color: #777;
+        }
+
+        .blocked-message {
+            color: #198754;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Campus<span>Kart</span></div>
+
+        <a href="{{ url_for('account_settings') }}" class="back-btn">
+            ← Back to Settings
+        </a>
+    </header>
+
+    <main class="blocked-container">
+
+        <div class="blocked-card">
+
+            <h1>Blocked Users</h1>
+
+            <p class="subtitle">
+                Manage the users you have blocked.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="blocked-message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            {% if blocked_list %}
+
+                {% for entry in blocked_list %}
+
+                    <div class="blocked-user">
+
+                        <div>
+                            <h3>{{ entry.blocked.name }}</h3>
+                            <p>{{ entry.blocked.college_name or 'College not added' }}</p>
+                        </div>
+
+                        <form method="POST"
+                              action="{{ url_for('unblock_user', block_id=entry.id) }}"
+                              
+                              onsubmit="return confirm('Are you sure you want to unblock this user?');">
+                              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <button type="submit" class="unblock-btn">
+                                Unblock
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-blocked">
+                    <h3>🚫 No Blocked Users</h3>
+                    <p>You have not blocked anyone yet.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

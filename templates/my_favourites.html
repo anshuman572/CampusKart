@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Favourites - CampusKart</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Campus<span>Kart</span></div>
+        <a href="/" class="back-home">Home</a>
+    </header>
+
+    <main class="container">
+
+        <h1>❤️ My Favourites</h1>
+        <p>Your saved products are displayed here.</p>
+
+        {% if favourites %}
+
+
+        
+        <div class="product-grid">
+
+            {% for favourite in favourites %}
+
+            <div class="product-card">
+
+                <a href="{{ url_for('product_details', product_id=favourite.product.id) }}">
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + favourite.product.image) }}"
+                        alt="{{ favourite.product.title }}">
+
+                    <h3>{{ favourite.product.title }}</h3>
+
+                </a>
+
+                <h2>₹{{ favourite.product.price }}</h2>
+
+                <form action="{{ url_for('toggle_favourite', product_id=favourite.product.id) }}"
+                    method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <button type="submit" class="favourite-btn">
+                        ❤️ Remove Favourite
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h2>No Favourite Products Yet!</h2>
+            <p>Explore products and save your favourites here.</p>
+            <a href="/" class="contact-btn">Explore Products</a>
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

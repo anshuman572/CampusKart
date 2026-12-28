@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - CampusKart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f5fc;
+            color: #29243d;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #5b3cc4;
+        }
+
+        .logo span {
+            color: #29243d;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #5b3cc4;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #e9e1ff;
+            color: #5b3cc4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .profile-header h2 {
+            margin: 0 0 7px;
+        }
+
+        .profile-header p {
+            margin: 0;
+            color: #777;
+        }
+
+        .section-title {
+            color: #5b3cc4;
+            margin: 25px 0 18px;
+            font-size: 18px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .detail-box {
+            background: #faf9fd;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .detail-box label {
+            display: block;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .detail-box p {
+            margin: 0;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        .status {
+            color: #16834a;
+        }
+
+        @media(max-width: 600px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+        }
+
+        .edit-btn {
+            background: #5b3cc4;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .edit-btn:hover {
+             background: #452ba5;
+        }
+
+        @media(max-width: 600px) {
+             .profile-header {
+                 flex-wrap: wrap;
+             }
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Campus<span>Kart</span></div>
+
+        <a href="/" class="back-btn">
+            ← Back to Home
+        </a>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>My Profile</h1>
+            <p>Manage and view your CampusKart account information.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+
+                <div class="avatar">
+
+    {% if user.profile_image %}
+        <img
+            src="{{ url_for('static', filename='profile_uploads/' + user.profile_image) }}"
+            alt="Profile Picture"
+            style="width:100%; height:100%; border-radius:50%; object-fit:cover;"
+        >
+    {% else %}
+        {{ user.name[0]|upper }}
+    {% endif %}
+
+</div>
+
+                <div style="flex: 1;">
+                     <h2>{{ user.name }}</h2>
+                     <p>{{ user.college_name or 'College not added' }}</p>
+                </div>
+
+                <a href="/edit-profile" class="edit-btn">
+                    ✏️ Edit Profile
+                </a>
+
+            </div>
+
+            <h3 class="section-title">Personal Information</h3>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+                    <label>Full Name</label>
+                    <p>{{ user.name }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Email Address</label>
+                    <p>{{ user.email }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Phone Number</label>
+                    <p>{{ user.phone_number or 'Not added' }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Email Verification</label>
+                    <p class="status">
+                        {{ 'Verified' if user.email_verified else 'Not Verified' }}
+                    </p>
+                </div>
+
+            </div>
+
+            <h3 class="section-title">College Information</h3>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+                    <label>College Name</label>
+                    <p>{{ user.college_name or 'Not added' }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Roll Number</label>
+                    <p>{{ user.roll_number or 'Not added' }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Semester</label>
+                    <p>{{ user.semester or 'Not added' }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Phone Verification</label>
+                    <p class="status">
+                        {{ 'Verified' if user.phone_verified else 'Not Verified' }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - CampusKart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .legal-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        }
+        .legal-container h1 { color: #6c3ce9; }
+        .legal-container h2 { color: #4b2ca3; margin-top: 28px; }
+        .legal-container p, .legal-container li {
+            color: #555;
+            line-height: 1.8;
+        }
+        .legal-back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 11px 22px;
+            background: #6c3ce9;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="legal-container">
+
+    <h1>Terms & Conditions</h1>
+    <p>Last Updated: December 2026</p>
+
+    <p>
+        By accessing or using CampusKart, you agree to follow
+        these Terms and Conditions.
+    </p>
+
+    <h2>1. About CampusKart</h2>
+    <p>
+        CampusKart is a student marketplace platform designed
+        to help college students buy and sell products.
+    </p>
+
+    <h2>2. User Accounts</h2>
+    <ul>
+        <li>Users must provide accurate registration information.</li>
+        <li>Users are responsible for their account security.</li>
+        <li>Users must not impersonate another person.</li>
+        <li>One must not misuse another user's account.</li>
+    </ul>
+
+    <h2>3. Buying and Selling</h2>
+    <ul>
+        <li>Users must provide accurate product descriptions.</li>
+        <li>Product prices should be clearly mentioned.</li>
+        <li>Users should verify products before completing a transaction.</li>
+        <li>CampusKart does not guarantee product quality or transactions.</li>
+    </ul>
+
+    <h2>4. College Restriction</h2>
+    <p>
+        CampusKart's marketplace is designed for students
+        belonging to the same registered college community.
+    </p>
+
+    <h2>5. Prohibited Activities</h2>
+    <ul>
+        <li>Posting illegal or prohibited products.</li>
+        <li>Sharing misleading or fraudulent information.</li>
+        <li>Harassing or threatening other users.</li>
+        <li>Attempting unauthorized access to accounts.</li>
+        <li>Using the platform for spam or harmful activities.</li>
+    </ul>
+
+    <h2>6. Product Ownership</h2>
+    <p>
+        Sellers are responsible for ensuring that they have
+        the right to sell the products they list.
+    </p>
+
+    <h2>7. Account Suspension</h2>
+    <p>
+        Accounts involved in misuse or violations may be
+        restricted or suspended according to platform policies.
+    </p>
+
+    <h2>8. Changes to Terms</h2>
+    <p>
+        CampusKart may update these terms as the platform develops.
+        Continued use after an update indicates acceptance of
+        the revised terms.
+    </p>
+
+    <h2>9. Contact</h2>
+    <p>
+        For questions about these terms, use the Contact Us page.
+    </p>
+
+    <a href="{{ url_for('home') }}" class="legal-back">Back to Home</a>
+
+</div>
+
+</body>
+</html>

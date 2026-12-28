@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us - CampusKart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .contact-container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .contact-header h1 {
+            color: #6c3ce9;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .contact-header p {
+            color: #777;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(108,60,233,0.09);
+        }
+
+        .contact-card label {
+            display: block;
+            margin: 16px 0 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .contact-card input,
+        .contact-card textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .contact-card input:focus,
+        .contact-card textarea:focus {
+            border-color: #6c3ce9;
+            box-shadow: 0 0 5px rgba(108,60,233,0.2);
+        }
+
+        .contact-card textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-submit {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            background: #6c3ce9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .contact-submit:hover {
+            background: #5427c7;
+        }
+
+        .contact-flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #f3edff;
+            color: #5427c7;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 600px) {
+            .contact-container {
+                padding: 15px;
+            }
+
+            .contact-card {
+                padding: 20px;
+            }
+
+            .contact-header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="contact-container">
+
+    <div class="contact-header">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Have a question or facing an issue?
+            Send us a message.
+        </p>
+
+    </div>
+
+    <div class="contact-card">
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="contact-flash">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('contact_us') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Your Name</label>
+
+            <input type="text"
+                   name="name"
+                   value="{{ current_user.name }}"
+                   maxlength="100"
+                   required>
+
+            <label>Email Address</label>
+
+            <input type="email"
+                   name="email"
+                   value="{{ current_user.email }}"
+                   maxlength="120"
+                   required>
+
+            <label>Subject</label>
+
+            <input type="text"
+                   name="subject"
+                   placeholder="Enter subject"
+                   maxlength="150"
+                   required>
+
+            <label>Your Message</label>
+
+            <textarea name="message"
+                      placeholder="Write your message here..."
+                      maxlength="2000"
+                      required></textarea>
+
+            <button type="submit" class="contact-submit">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="contact-info">
+        <h3>CampusKart Support</h3>
+        <p>We're here to help you with your marketplace experience.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
+```

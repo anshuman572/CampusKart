@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ seller.name }} - CampusKart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f7fc;
+            font-family: Arial, sans-serif;
+            color: #25233a;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            height: 75px;
+            background: white;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #25233a;
+        }
+
+        .logo span {
+            color: #6c3ce9;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #6c3ce9;
+            font-weight: 600;
+            padding: 10px 18px;
+            border: 1px solid #6c3ce9;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #6c3ce9;
+            color: white;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Seller Card */
+
+        .seller-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            border: 1px solid #eeeaf8;
+        }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .seller-photo {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #eee8ff;
+            background: #f0ebff;
+            flex-shrink: 0;
+        }
+
+        .seller-details h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+            color: #25233a;
+        }
+
+        .seller-details p {
+            margin: 7px 0;
+            color: #77758a;
+            font-size: 15px;
+        }
+
+        .seller-label {
+            color: #6c3ce9;
+            font-weight: 600;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 30px 0;
+        }
+
+        /* Products Heading */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+            margin: 0;
+            color: #25233a;
+        }
+
+        .listing-count {
+            background: #f0ebff;
+            color: #6c3ce9;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Product Grid */
+
+        .seller-products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .seller-product {
+            background: white;
+            border: 1px solid #eeeaf8;
+            border-radius: 13px;
+            padding: 12px;
+            transition: 0.3s;
+        }
+
+        .seller-product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(108,60,233,0.12);
+            border-color: #d8ccff;
+        }
+
+        .seller-product img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 9px;
+            background: #f5f3fa;
+        }
+
+        .product-no-image {
+            height: 190px;
+            background: #f5f3fa;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .seller-product h3 {
+            font-size: 17px;
+            margin: 14px 4px 8px;
+            color: #25233a;
+        }
+
+        .seller-price {
+            color: #6c3ce9;
+            font-size: 19px;
+            font-weight: bold;
+            margin: 8px 4px 15px;
+        }
+
+        .view-product-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #6c3ce9;
+            color: white;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .view-product-btn:hover {
+            background: #5425c9;
+        }
+
+        /* Empty State */
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            background: #faf9ff;
+            border: 1px dashed #d8ccff;
+            border-radius: 12px;
+            color: #77758a;
+        }
+
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 60px;
+            border-top: 1px solid #eee;
+        }
+
+        footer h2 {
+            color: #6c3ce9;
+            margin: 0 0 8px;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 14px;
+            margin: 6px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 850px) {
+
+            .seller-products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .navbar {
+                padding: 0 15px;
+                height: 65px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .back-btn {
+                padding: 8px 11px;
+                font-size: 13px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+
+            .seller-card {
+                padding: 20px 15px;
+            }
+
+            .seller-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .seller-photo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .seller-details h1 {
+                font-size: 23px;
+            }
+
+            .seller-products {
+                grid-template-columns: 1fr;
+            }
+
+            .seller-product img {
+                height: 210px;
+            }
+
+            .section-heading h2 {
+                font-size: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            Campus<span>Kart</span>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-btn">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <div class="seller-card">
+
+            <!-- Seller Information -->
+
+            <div class="seller-info">
+
+                {% if seller.profile_image %}
+
+                    <img
+                        src="{{ url_for('static', filename='profile_uploads/' + seller.profile_image) }}"
+                        class="seller-photo"
+                        alt="Seller Profile">
+
+                {% else %}
+
+                    <div class="seller-photo"></div>
+
+                {% endif %}
+
+                <div class="seller-details">
+
+                    <h1>{{ seller.name }}</h1>
+
+                    <p>
+                        <span class="seller-label">College:</span>
+                        {{ seller.college_name or 'Not provided' }}
+                    </p>
+
+                    <p>
+                        <span class="seller-label">Semester:</span>
+                        {{ seller.semester or 'Not specified' }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <hr class="divider">
+
+
+            <!-- Active Listings -->
+
+            <div class="section-heading">
+
+                <h2>Active Listings</h2>
+
+                <span class="listing-count">
+                    {{ products|length }} Products
+                </span>
+
+            </div>
+
+
+            {% if products %}
+
+                <div class="seller-products">
+
+                    {% for product in products %}
+
+                        <div class="seller-product">
+
+                            {% if product.image %}
+
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                                    alt="{{ product.title }}">
+
+                            {% else %}
+
+                                <div class="product-no-image">
+                                    No Image Available
+                                </div>
+
+                            {% endif %}
+
+                            <h3>{{ product.title }}</h3>
+
+                            <p class="seller-price">
+                                ₹{{ product.price }}
+                            </p>
+
+                            <a
+                                href="{{ url_for('product_details', product_id=product.id) }}"
+                                class="view-product-btn">
+
+                                View Product
+
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>No Active Listings</h3>
+
+                    <p>This seller has not listed any products yet.</p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h2>CampusKart</h2>
+
+        <p>Made for Students, By Students.</p>
+
+        <p>© 2026 CampusKart. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
