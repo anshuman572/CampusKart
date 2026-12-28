@@ -1281,8 +1281,11 @@ def start_chat(product_id):
     if not product:
         return "Product not found", 404
 
-    # College Security
-    if product.seller.college_name != current_user.college_name:
+    # College Security (Case-insensitive)
+    seller_college = (product.seller.college_name or '').strip().lower()
+    current_college = (current_user.college_name or '').strip().lower()
+
+    if seller_college != current_college:
         return "Access denied! You can only chat with students from your college.", 403
 
     if product.is_sold or product.is_deleted:
@@ -1311,21 +1314,6 @@ def start_chat(product_id):
     return redirect(
         url_for('chat', conversation_id=conversation.id)
     )
-
-
-@app.route('/my-listings')
-@login_required
-def my_listings():
-
-    products = Product.query.filter_by(
-        seller_id=current_user.id
-    ).order_by(Product.id.desc()).all()
-
-    return render_template(
-        'my_listings.html',
-        products=products
-    )
-
 
 # =====================================
 # MY FAVOURITES - COLLEGE WISE
