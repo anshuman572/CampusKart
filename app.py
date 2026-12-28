@@ -1441,7 +1441,11 @@ def public_seller_profile(user_id):
     if not seller.profile_public:
         return "This seller's profile is private.", 403
 
-    if seller.college_name != current_user.college_name:
+    # College Security (case-insensitive + extra spaces ignored)
+    seller_college = (seller.college_name or '').strip().lower()
+    current_college = (current_user.college_name or '').strip().lower()
+
+    if seller_college != current_college:
         return "Access denied! This seller belongs to another college.", 403
 
     products = Product.query.filter_by(
@@ -1457,10 +1461,6 @@ def public_seller_profile(user_id):
         seller=seller,
         products=products
     )
-
-
-
-
 
 @app.route('/account-settings')
 @login_required
