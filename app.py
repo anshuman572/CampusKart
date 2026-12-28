@@ -1342,6 +1342,17 @@ def my_favourites():
     )
 
 
+@app.route('/my-listings')
+@login_required
+def my_listings():
+    products = Product.query.filter_by(
+        seller_id=current_user.id
+    ).order_by(Product.id.desc()).all()
+
+    return render_template(
+        'my_listings.html',
+        products=products
+    )
 
 # =====================================
 # RECENTLY VIEWED - COLLEGE WISE
