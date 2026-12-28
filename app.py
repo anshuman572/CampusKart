@@ -1,6 +1,7 @@
+from flask_login import login_user
 from flask_wtf.csrf import CSRFProtect
 from flask import request
-from sqlalchemy import or_
+from sqlalchemy import or_, func
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
 import uuid
@@ -782,7 +783,8 @@ def verify_email():
 
     if user.email_verified:
         session.pop('pending_email', None)
-        return redirect(url_for('login'))
+        login_user(user)
+        return redirect(url_for('home'))
 
     if request.method == 'POST':
 
@@ -792,15 +794,12 @@ def verify_email():
             (otp + app.config['SECRET_KEY']).encode()
         ).hexdigest()
 
-        # Check OTP expiry
         if not user.email_otp_expiry or time.time() > user.email_otp_expiry:
             return "OTP expired! Please request a new OTP."
 
-        # Check OTP
         if entered_hash != user.email_otp_hash:
             return "Invalid OTP! Please try again."
 
-        # Verify email
         user.email_verified = True
         user.email_otp_hash = None
         user.email_otp_expiry = None
@@ -809,11 +808,11 @@ def verify_email():
 
         session.pop('pending_email', None)
 
-        return "Email verified successfully! You can now log in."
+        login_user(user)
+
+        return redirect(url_for('home'))
 
     return render_template('verify_email.html')
-
-
 # =====================================
 # RESEND OTP ROUTE
 # =====================================
@@ -1045,7 +1044,8 @@ def home():
     ).filter(
         Product.is_sold == False,
         Product.is_deleted == False,
-        User.college_name == current_user.college_name
+        func.lower(func.trim(User.college_name)) ==
+        func.lower(func.trim(current_user.college_name))
     ).order_by(
         Product.id.desc()
     ).all()
