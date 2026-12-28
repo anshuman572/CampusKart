@@ -31,10 +31,18 @@ load_dotenv()
 # =====================================
 # FLASK CONFIGURATION
 # =====================================
+if os.environ.get("VERCEL"):
+    app = Flask(__name__, instance_path="/tmp/instance")
+else:
+    app = Flask(__name__)
 
-app = Flask(__name__)
 csrf = CSRFProtect()
-socketio = SocketIO(app)
+
+socketio = SocketIO(
+    app,
+    async_mode='threading',
+    cors_allowed_origins="*"
+)
 
 app.config['SECRET_KEY'] = os.getenv('CAMPUSKART_SECRET_KEY')
 if not app.config['SECRET_KEY']:
@@ -62,7 +70,22 @@ print("MAIL_DEFAULT_SENDER configured:", bool(app.config['MAIL_DEFAULT_SENDER'])
 mail = Mail(app)
 
 # Database Configuration
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///campuskart.db'
+import os
+
+database_url = os.environ.get('DATABASE_URL')
+
+if database_url:
+    if database_url.startswith('postgres://'):
+        database_url = database_url.replace(
+            'postgres://',
+            'postgresql://',
+            1
+        )
+
+    app.config['SQLALCHEMY_DATABASE_URI'] = database_url
+else:
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///campuskart.db'
+
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
