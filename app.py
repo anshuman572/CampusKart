@@ -2723,11 +2723,13 @@ def chat(conversation_id):
     if not buyer or not seller:
         return "User not found", 404
 
-    # College Security
-    if (
-        current_user.college_name != buyer.college_name
-        or current_user.college_name != seller.college_name
-        or buyer.college_name != seller.college_name
+    # College Security (case-insensitive + extra spaces ignored)
+    current_college = (current_user.college_name or '').strip().lower()
+    buyer_college = (buyer.college_name or '').strip().lower()
+    seller_college = (seller.college_name or '').strip().lower()
+
+    if not (
+        current_college == buyer_college == seller_college
     ):
         return "Access denied! College mismatch.", 403
 
