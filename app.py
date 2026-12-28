@@ -28,6 +28,16 @@ from flask_login import (
 from werkzeug.security import generate_password_hash, check_password_hash
 load_dotenv()
 
+import cloudinary
+import cloudinary.uploader
+
+cloudinary.config(
+    cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'),
+    api_key=os.getenv('CLOUDINARY_API_KEY'),
+    api_secret=os.getenv('CLOUDINARY_API_SECRET'),
+    secure=True
+)
+
 # =====================================
 # FLASK CONFIGURATION
 # =====================================
@@ -40,6 +50,16 @@ app = Flask(
     )
 )
 csrf = CSRFProtect()
+
+@app.template_global()
+def product_image_url(image):
+    if not image:
+        return ''
+
+    if image.startswith(('http://', 'https://')):
+        return image
+
+    return url_for('static', filename='uploads/' + image)
 
 socketio = SocketIO(
     app,
@@ -145,7 +165,7 @@ class User(UserMixin, db.Model):
 
     password = db.Column(db.String(200), nullable=False)
 
-    profile_image = db.Column(db.String(200), nullable=True)
+    profile_image = db.Column(db.Text, nullable=True)
 
     is_admin = db.Column(
         db.Boolean,
@@ -242,9 +262,9 @@ class ProductImage(db.Model):
     )
 
     image_name = db.Column(
-        db.String(255),
-        nullable=False
-    )
+    db.Text,
+    nullable=False
+)
 
     product = db.relationship(
         'Product',
@@ -1082,17 +1102,13 @@ def sell():
         category = request.form.get('category', '').strip()
         description = request.form.get('description', '').strip()
 
-        # Get all uploaded images
         images = request.files.getlist('images')
-        
 
-        # Remove empty file entries
         images = [
             image for image in images
             if image and image.filename
         ]
 
-        # Validate images
         if len(images) == 0:
             return "Please upload at least one image!"
 
@@ -1103,31 +1119,39 @@ def sell():
             if not image.mimetype.startswith('image/'):
                 return "Please upload only image files!"
 
+        # Validate price separately
         try:
-            # Save all images with unique filenames
+            product_price = float(price)
+
+            if product_price <= 0:
+                return "Price must be greater than zero!"
+
+        except (ValueError, TypeError):
+            return "Please enter a valid product price!"
+
+        # Upload and save product
+        try:
+
             saved_images = []
 
             for image in images:
 
-                extension = os.path.splitext(
-                    secure_filename(image.filename)
-                )[1]
-
-                image_name = f"{uuid.uuid4().hex}{extension}"
-
-                image.save(
-                    os.path.join(
-                        app.config['UPLOAD_FOLDER'],
-                        image_name
-                    )
+                result = cloudinary.uploader.upload(
+                    image,
+                    folder="campuskart/products",
+                    resource_type="image"
                 )
 
-                saved_images.append(image_name)
+                image_url = result.get("secure_url")
 
-            # Create product
+                if not image_url:
+                    raise Exception("Cloudinary upload failed")
+
+                saved_images.append(image_url)
+
             product = Product(
                 title=title,
-                price=float(price),
+                price=product_price,
                 category=category,
                 description=description,
                 image=saved_images[0],
@@ -1137,12 +1161,11 @@ def sell():
             db.session.add(product)
             db.session.flush()
 
-            # Save all images in ProductImage table
-            for image_name in saved_images:
+            for image_url in saved_images:
 
                 product_image = ProductImage(
                     product_id=product.id,
-                    image_name=image_name
+                    image_name=image_url
                 )
 
                 db.session.add(product_image)
@@ -1151,9 +1174,10 @@ def sell():
 
             return redirect(url_for('home'))
 
-        except ValueError:
+        except Exception:
             db.session.rollback()
-            return "Please enter a valid product price!"
+            app.logger.exception("Product upload failed")
+            return "Product upload failed. Please check the server logs.", 500
 
     return render_template('sell.html')
 
@@ -2504,7 +2528,7 @@ def edit_profile():
         current_user.roll_number = request.form.get('roll_number')
         current_user.semester = request.form.get('semester')
 
-        # Profile Image Upload
+                # Profile Image Upload
         file = request.files.get('profile_image')
 
         if file and file.filename:
@@ -2512,20 +2536,25 @@ def edit_profile():
             if not allowed_profile_file(file.filename):
                 return "Invalid image format!", 400
 
-            extension = file.filename.rsplit('.', 1)[1].lower()
-
-            filename = f"profile_{current_user.id}_{secrets.token_hex(8)}.{extension}"
-
-            os.makedirs(app.config['PROFILE_UPLOAD_FOLDER'], exist_ok=True)
-
-            file.save(
-                os.path.join(
-                    app.config['PROFILE_UPLOAD_FOLDER'],
-                    filename
+            try:
+                result = cloudinary.uploader.upload(
+                    file,
+                    folder="campuskart/profiles",
+                    public_id=f"user_{current_user.id}_{secrets.token_hex(8)}",
+                    resource_type="image"
                 )
-            )
 
-            current_user.profile_image = filename
+                image_url = result.get("secure_url")
+
+                if not image_url:
+                    raise Exception("Cloudinary upload failed")
+
+                current_user.profile_image = image_url
+
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Cloudinary profile upload failed")
+                return "Profile image upload failed. Please try again.", 500
 
         db.session.commit()
 
@@ -2535,6 +2564,16 @@ def edit_profile():
         'edit_profile.html',
         user=current_user
     )
+
+@app.template_global()
+def profile_image_url(image):
+    if not image:
+        return ''
+
+    if image.startswith(('http://', 'https://')):
+        return image
+
+    return url_for('static', filename='profile_uploads/' + image)
 
 @app.route('/mark-sold/<int:product_id>', methods=['POST'])
 @login_required

@@ -36,7 +36,7 @@
 
                 {% if item.product.image %}
 
-                <img src="{{ url_for('static', filename='uploads/' + item.product.image) }}"
+                <img src="{{ product_image_url(item.product.image) }}"
                      alt="{{ item.product.title }}">
 
                 {% else %}

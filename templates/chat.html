@@ -144,7 +144,7 @@
 
         {% if other_user.profile_image %}
             <img
-                src="{{ url_for('static', filename='uploads/' + other_user.profile_image) }}"
+                src="{{ profile_image_url(other_user.profile_image) }}"
                 alt="Profile"
             >
         {% else %}
